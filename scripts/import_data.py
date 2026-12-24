@@ -26,32 +26,30 @@ def authenticate(blob, source):
     return blob
 
 
+def wallet_table(page):
+    """Isolate the survey table, ignoring changing headers and related news."""
+    marker = b">Cash on hand and ABM withdrawals</caption>"
+    ensure(page.count(marker) == 1)
+    body, closing, _ = page.partition(marker)[2].partition(b"</table>")
+    ensure(closing and b"<table" not in body)
+    table = (b"<table><caption" + marker + body + closing).replace(b"\r\n", b"\n")
+    return authenticate(
+        table, {"sha256": CONFIG["table_sha256"], "file": "wallet-table.html"}
+    )
+
+
 def read_inputs(fetch):
     parts = []
     for src in CONFIG["sources"]:
+        wallet = src["file"].endswith(".html")
         if fetch:
-            with urllib.request.urlopen(
-                urllib.request.Request(
-                    src["url"],
-                    headers={
-                        "User-Agent": "Mozilla/5.0 (compatible; CoolCode.ca public data check)"
-                    },
-                ),
-                timeout=75,
-            ) as response:
+            with urllib.request.urlopen(src["url"], timeout=75) as response:
                 content = response.read()
         else:
-            if src["file"].endswith(".html"):
-                content = (ARCHIVE / "wallet-table.html").read_bytes()
-                parts.append(
-                    authenticate(
-                        content,
-                        {"sha256": CONFIG["table_sha256"], "file": "wallet-table.html"},
-                    )
-                )
-                continue
-            content = (ARCHIVE / src["file"]).read_bytes()
-        parts.append(authenticate(content, src))
+            content = (
+                ARCHIVE / ("wallet-table.html" if wallet else src["file"])
+            ).read_bytes()
+        parts.append(wallet_table(content) if wallet else authenticate(content, src))
     return parts
 
 

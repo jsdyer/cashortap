@@ -13,6 +13,18 @@ class Editions(unittest.TestCase):
         with self.assertRaises(ValueError):
             archive.authenticate(blobs[0][:-1], archive.CONFIG["sources"][0])
 
+    def test_wallet_integrity_is_independent_of_page_chrome(self):
+        table = archive.read_inputs(False)[-1]
+        page = b"<header>Current news</header>" + table + b"<footer>Contact us</footer>"
+        self.assertEqual(archive.wallet_table(page), table)
+        for broken in [
+            page.replace(b">141<", b">144<"),
+            page + table,
+            page.split(b"</table>")[0],
+        ]:
+            with self.assertRaises(ValueError):
+                archive.wallet_table(broken)
+
     def test_more_presets(self):
         values = archive.CONFIG["presets"]
         values.append(["One more", values[-1][1]])
