@@ -1,7 +1,7 @@
 {
   "id": "cashortap",
   "title": "Cash or Tap",
-  "description": "Guess how many purchases use cash. Switch from 100 checkouts to $100 spent and compare what Canadians carried in their wallets.",
+  "description": "Guess how often Canadians paid cash, compare two survey years or try your own checkouts.",
   "category": "money",
   "tags": [
     "Bank of Canada",
@@ -11,7 +11,10 @@
     "debit",
     "contactless",
     "wallet",
-    "ABM"
+    "ABM",
+    "payment diary",
+    "cash on hand",
+    "cash vs card"
   ],
   "icon": "wallet",
   "url": "/cashortap/",

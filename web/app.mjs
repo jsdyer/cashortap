@@ -12,7 +12,9 @@ import {
   select,
 } from "./ui.mjs";
 import { hundred } from "./model.mjs";
-open((rows) => {
+import { comparison, diary, guessGame, proof } from "./panels.mjs";
+open((data) => {
+  const {rows} = data;
   const years = [...new Set(rows.map((r) => r[0]))],
     names = [
       "Cash",
@@ -41,8 +43,28 @@ open((rows) => {
   let year = param("year", years, years.at(-1)),
     mode = param("mode", ["volume", "value"], "volume"),
     method = param("method", names, names[0]),
-    round = year === years.at(-1) ? years[0] : years.at(-1),
-    answered = false;
+    view = param("view",["quiz","compare","diary"],"quiz"),
+    from = param("from",years,years[0]);
+  const compare = comparison(data,years,names,patch=>{
+    if (patch.method) method=patch.method;
+    if (patch.from) from=patch.from;
+    if (patch.year) year=patch.year;
+    render();
+  });
+  const myCheckouts = diary(data,years,find,y=>{ year=y; render(); });
+  guessGame(data,years,year,find,y=>{ year=y; method="Cash"; mode="volume"; render(); });
+  function choose(id) {
+    view=id;
+    render();
+  }
+  document.querySelectorAll("[data-view]").forEach(b=>{
+    b.onclick=()=>choose(b.dataset.view);
+  });
+  $("goCompare").onclick=()=>{
+    choose("compare");
+    $("compare").scrollIntoView({block:"start"});
+    $("against").focus({preventScroll:true});
+  };
   const tiles = Array.from({ length: 100 }, () => el("i", null, $("grid")));
   const legend = names.map((name, i) => {
     const b = action($("legend"), null, () => {
@@ -66,7 +88,16 @@ open((rows) => {
       index = names.indexOf(method),
       mix = row.slice(2, 11),
       grid = hundred(mix);
+    if (from===year) from=year===years[0]?years.at(-1):years[0];
     $("year").value = year;
+    document.querySelectorAll("[data-view]").forEach(b=>{
+      const active=b.dataset.view===view;
+      b.setAttribute("aria-pressed",String(active));
+      $(b.getAttribute("aria-controls")).hidden=!active;
+    });
+    if(view==="compare") compare({from,year,method});
+    if(view==="diary") myCheckouts(year);
+    put("copied","");
     modes(mode, (m) => {
       mode = m;
       render();
@@ -140,6 +171,8 @@ open((rows) => {
       "share",
       percent,
     );
+    put("reading",year+" · "+(mix[index]==null?"No separate figure":percent(mix[index])));
+    proof($("gridProof"),[year],data.fields[index+2],mode);
     const first = shares.findIndex((v) => v != null);
     put(
       "change",
@@ -153,53 +186,10 @@ open((rows) => {
             " · " +
             percent(shares.at(-1)),
     );
-    save({ year, mode, method });
+    save({year,mode,method,...(view==="quiz"?{}:{view}),...(view==="compare"?{from}:{})});
   }
   function yearLabel(n) {
     return years[n];
   }
-  function ask() {
-    put("question", "How many of 100 checkouts used cash in " + round + "?");
-    put("answer", "");
-    put("play", "Check my guess");
-    answered = false;
-  }
-  $("play").onclick = () => {
-    if (answered) {
-      round = years[(years.indexOf(round) + 1) % years.length];
-      ask();
-      $("guess").select();
-      return;
-    }
-    const n = $("guess").valueAsNumber;
-    if (!Number.isFinite(n) || n < 0 || n > 100) {
-      put("answer", "Enter a number from 0 to 100.");
-      return;
-    }
-    year = round;
-    mode = "volume";
-    method = "Cash";
-    const correct = find(year, mode)[2];
-    put(
-      "answer",
-      "You guessed " +
-        n +
-        ". The diary share was " +
-        percent(correct) +
-        ". " +
-        (Math.round(correct) === n
-          ? "Right to the nearest checkout!"
-          : "Difference of " +
-            fmt(Math.abs(n - correct), 1) +
-            " percentage points."),
-    );
-    answered = true;
-    put("play", "Another year");
-    render();
-  };
-  $("guess").oninput = () => {
-    if (answered) ask();
-  };
-  ask();
   render();
 });

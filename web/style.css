@@ -478,3 +478,116 @@ details p {
     font-size: 1.08rem;
   }
 }
+
+/* One choice of activity above the shared Bank of Canada data. */
+main { padding-top:1rem }
+.lead { margin-bottom:.8rem }
+.lead h1 { font-size:clamp(2.45rem,5vw,4rem) }
+.lead img { width:clamp(74px,10vw,115px) }
+.intro { margin:.42rem 0 0; font-size:1rem }
+#workspace { gap:.7rem }
+.paths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.25rem; background:#ffffffb3; border-radius:1rem; padding:.3rem }
+.paths button { border-color:transparent; padding:.45rem .2rem }
+button:disabled,input:disabled { cursor:default; opacity:.85 }
+#game { display:grid; gap:.5rem }
+#score { font-weight:750; font-size:.85rem }
+#game h2 { font-size:clamp(1.17rem,2.5vw,1.65rem) }
+.bet { display:grid; align-items:center; grid-template-columns:1fr auto auto; gap:1rem }
+.estimate { white-space:nowrap; font-weight:700; font-size:.92rem }
+#game #guess { color:var(--ink); font-weight:800; padding:.3rem; text-align:center; width:4rem; font-size:1.15rem }
+#game #scale { width:100%; margin:0; padding:0; height:26px }
+.strip { height:1rem; position:relative; margin:0 8px; border-radius:4px; background:#9cc150 }
+.strip i { position:absolute; left:0; height:100%; background:var(--ink); border-radius:4px }
+.strip::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(to right,transparent 0 calc(10% - 2px), #cef67a calc(10% - 2px) 10%) }
+.strip b { position:absolute; top:-4px; bottom:-4px; width:4px; transform:translateX(-50%); border-radius:3px; background:#c53e23; box-shadow:0 0 0 2px #fff; z-index:1 }
+#answer { font-size:.95rem }
+#play { min-width:8.4rem }
+.plain { font-size:.84rem; padding:.25rem .45rem; min-height:36px; line-height:1.3; text-decoration:underline; text-underline-offset:.18em; border:none }
+.footnote,#rule { font-size:.83rem }
+#rule { flex:1 }
+.jump { padding-top:.55rem }
+.evidence { display:flex; flex-wrap:wrap; gap:.3rem .8rem; font-size:.81rem; align-items:center; overflow-wrap:anywhere; min-width:0 }
+.evidence span { font:600 .74rem/1.4 ui-monospace,monospace; max-width:100% }
+.evidence a { font-weight:670 }
+#gridProof,#comparisonProof,#personalProof { margin-top:.5rem }
+#seriesNote { margin-top:.32rem }
+#compare,#diary { padding:clamp(.9rem,2.35vw,1.65rem); scroll-margin-top:.7rem; box-shadow:0 4px #8caadd }
+#compare .spread h2 { flex:1; min-width:50% }
+.compareFields,.checkout { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:.75rem; align-items:end; margin:.6rem 0 .9rem }
+#diary label,#compare label { font-size:.83rem; font-weight:720; min-width:0 }
+.compareFields select,#amount,#baseline { background:white; width:100%; padding:.4rem .5rem; margin-top:.25rem; display:block; font-size:1rem }
+#baseline { display:inline-block; width:auto; margin-left:.5rem }
+#receipts,#personal { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; margin:.7rem 0 1rem }
+.receipt { background:#e1eeff; padding:.75rem 1rem; border-radius:1rem; border:1px solid #c0d4ef; display:grid; gap:.35rem; min-width:0 }
+#receipts .receipt:nth-child(n+3) { background:#eef6d5; border-color:#c9df8b }
+.receipt h3 { font-size:1rem; line-height:1.25 }
+.receipt strong { display:block; font-size:.91rem; font-weight:750; padding-top:.3rem; border-top:1px dashed #627b9a }
+.reading { display:grid; align-items:center; gap:.5rem; grid-template-columns:3.4rem minmax(0,1fr) 3.8rem; font-size:.95rem }
+.reading b { text-align:right }
+.reading .line i { background:#5071ae }
+.reading + .reading .line i { background:#103b93 }
+#personal .reading:first-of-type .line i { background:#18523e }
+#takeaway,#interpretation { font-weight:780; line-height:1.36; margin-bottom:.4rem }
+#copyResult { overflow-wrap:anywhere }
+#diary .small { margin:.55rem 0 }
+#addCash { background:#cef67a }
+#addOther { background:var(--accent); color:white }
+#addCash span,#addOther span { display:inline-grid; place-items:center; width:1.5rem; height:1.5rem; border:1.5px solid; border-radius:50%; margin-right:.3rem }
+#addOther span { border:0 }
+#slip { display:flex; flex-wrap:wrap; gap:.4rem; max-height:15rem; overflow-y:auto; padding:.4rem }
+#slip button { font-size:.84rem; padding:.45rem; overflow-wrap:anywhere; min-height:37px; background:#dfebff }
+#slip .bill { background:#e5ffab }
+#message { font-weight:700 }
+#message:not(:empty) { margin:.3rem 0 .65rem; font-size:.9rem }
+#reading { font-weight:700; margin:0 }
+.history i.missing { height:auto!important; background:transparent; font-style:normal; line-height:1; color:inherit; text-align:center; padding-bottom:0 }
+.terminal { gap:.65rem; align-content:start }
+#grid { max-width:360px }
+@media(max-width:770px) {
+  main,header,footer { width:95% }
+  main { padding-top:.65rem }
+  header { font-size:.74rem; gap:.4rem; padding:.55rem 0 }
+  header img { margin-right:.2rem; width:1.65rem }
+  .intro { font-size:.93rem; line-height:1.32 }
+  [data-coolcode-commitments] { font-size:.81rem }
+  .lead img { display:block; width:3.6rem; position:absolute; top:.15rem; right:0; margin:0 }
+  .lead { position:relative; margin-bottom:.7rem }
+  .lead h1 { font-size:2.35rem }
+  .lead .eyebrow { font-size:.66rem; letter-spacing:.07em }
+  .paths button { font-size:.85rem }
+  .bet { grid-template-columns:1fr auto; gap:.5rem }
+  .bet>div { grid-column:1/-1 }
+  #game { gap:.5rem }
+  .receipt { padding:.65rem .75rem }
+  .reading { font-size:.87rem }
+  #receipts,#personal { gap:.6rem }
+  .jump h2 { font-size:1.14rem }
+  .jump .plain { font-size:.78rem }
+  #addCash,#addOther { padding:.45rem .25rem; font-size:.88rem }
+}
+@media(max-width:540px) {
+  .checkout,.compareFields { grid-template-columns:1fr 1fr; gap:.4rem }
+  .checkout label,.compareFields label:first-child { grid-column:1/-1 }
+  #receipts,#personal { grid-template-columns:1fr }
+  #compare h2 { font-size:1.15rem }
+  .spread { gap:.3rem }
+  #game #play { min-width:7rem }
+  #rule { font-size:.77rem }
+}
+@media(max-width:380px) {
+  header { font-size:.68rem }
+  .lead h1 { font-size:2.1rem }
+  .lead img { width:3.2rem }
+  .paths button { font-size:.76rem; min-height:42px }
+  #workspace { gap:.55rem }
+  #game .estimate { font-size:.85rem }
+  .jump h2 { font-size:1rem }
+  #goCompare { font-size:.74rem; padding-inline:0 }
+  #addOther span { display:none }
+  #grid i { font-size:.72rem }
+}
+@media print {
+  #game,#diary,.paths,.plain,.jump button { display:none }
+  .split { display:grid; grid-template-columns:1fr 1fr }
+  .receipt { break-inside:avoid }
+}

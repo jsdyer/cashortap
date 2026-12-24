@@ -1,11 +1,11 @@
 # Cash or Tap
 
-[Open the interactive example](https://coolcode.ca/cashortap/#year=2025&mode=value)
+[Open the interactive example](https://coolcode.ca/cashortap/#year=2025&mode=volume&method=Cash&view=compare&from=2009)
 
 Guess how many purchases use cash. Switch from 100 checkouts to $100 spent and compare what Canadians carried in their wallets.
 
 <!-- coolcode:guide -->
-Select cash in 2025. It accounted for 17.9% of purchases and 9.6% of dollars. Flip between those measures, then choose a method to follow it across survey years. Open 2020 to see why the separate wallet figures have a gap.
+Compare 2009 and 2025 in Then & now. Cash covered 53.7% of purchases in 2009 and 17.9% in 2025, while average cash on hand rose from $72 to $141 in current dollars. Try the nine-year guessing game or enter a few payments in My checkouts to compare your own mix.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -21,6 +21,13 @@ Select cash in 2025. It accounted for 17.9% of purchases and 9.6% of dollars. Fl
 The nine Valet observations per measure are joined by survey year to the bank’s supplementary wallet table. Its five measures are repeated for both rows of each year. Do not sum them. CTCC and CTDC are contactless credit and debit, with a final M for mobile. Missing categories stay empty.
 
 The Bank of Canada’s Methods-of-Payment Survey includes a three-day diary. Volume counts purchases. Value counts dollars. The grid divides by the sum of the reported percentages and assigns remaining squares by largest fractional remainder. The labels preserve the published percentages. Cash on hand and bank machine withdrawals come from a separate table, which skips 2020.
+
+## Playing and comparing
+
+- Quick guess draws each of the nine surveys once. A guess within five percentage points of the published purchase share earns a point. Skip shows the answer without awarding a point. Select a method below the grid to follow it through all nine surveys.
+- Then & now compares any two distinct survey years. The wallet panels always describe cash. The 2025 mobile tap splits affect comparisons across years. Missing values are shown as dashes.
+- My checkouts compares the share of purchases made in cash with the published share for the selected year. Include a positive price for every purchase to compare the share of dollars too. A comma or decimal point is accepted. The five example purchases are fictional. The first new payment replaces the example. A few recent checkouts are a personal illustration only.
+- Edit the sample and the game tolerance in `scripts/edition.json`. Sample rows use a description, cash flag and price in cents.
 
 ## Expand or customize
 
@@ -44,6 +51,6 @@ python3 -m http.server 8000 --directory dist
 
 ## Privacy
 
-The initial requests load public assets and shared CoolCode navigation and aggregate counting. The page computes the charts and game locally. The copied URL includes the selected view in its fragment. Guesses are kept in the tab. Following a source link opens the publisher’s site.
+The initial requests load public assets and shared CoolCode navigation and aggregate counting. The page computes the charts and game locally. The copied URL includes the selected view in its fragment. Guesses and purchases are held only in page memory, excluded from shared links and cleared by reloading or loading another preset. The personal comparison is hidden when printing. Following a source link opens the publisher’s site.
 
 By Jeffrey Dyer

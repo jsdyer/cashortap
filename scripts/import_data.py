@@ -113,6 +113,8 @@ def generate(parts):
         "rows": data[1:],
         "checked": CONFIG["checked"],
         "presets": CONFIG["presets"],
+        "sample": CONFIG["sample"],
+        "tolerance": CONFIG["tolerance"],
     }
     return {
         "series.json": json.dumps(series, ensure_ascii=False, separators=(",", ":"))

@@ -13,6 +13,18 @@
     [
       "Try a comparison",
       "year=2025&mode=value"
+    ],
+    [
+      "Cash at checkout and in wallets",
+      "year=2025&mode=volume&method=Cash&view=compare&from=2009"
+    ],
+    [
+      "Credit tap over time",
+      "year=2024&mode=value&method=Credit+tap&view=compare&from=2013"
+    ],
+    [
+      "Try your own checkouts",
+      "year=2025&mode=volume&method=Cash&view=diary"
     ]
   ],
   "sources": [
@@ -32,5 +44,33 @@
       "sha256": "73c8c76af8f65ceb634e59fc3d778a951331279ea4bf6af6eab21e82f7b6ecd0"
     }
   ],
-  "table_sha256": "b60bbeb8b5754e8889010df180e443a5c1bc4268050ceaad41a7da83b9939a73"
+  "table_sha256": "b60bbeb8b5754e8889010df180e443a5c1bc4268050ceaad41a7da83b9939a73",
+  "sample": [
+    [
+      "Coffee",
+      true,
+      350
+    ],
+    [
+      "Groceries",
+      false,
+      6800
+    ],
+    [
+      "Bus fare",
+      true,
+      300
+    ],
+    [
+      "Lunch",
+      false,
+      1475
+    ],
+    [
+      "Book",
+      false,
+      1695
+    ]
+  ],
+  "tolerance": 5
 }
