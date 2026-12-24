@@ -1,0 +1,36 @@
+{
+  "checked": "2026-12-24",
+  "period": "2009–2025",
+  "related": [
+    "cardreceipt",
+    "Card Receipt"
+  ],
+  "presets": [
+    [
+      "Opening example",
+      ""
+    ],
+    [
+      "Try a comparison",
+      "year=2025&mode=value"
+    ]
+  ],
+  "sources": [
+    {
+      "file": "source.csv",
+      "url": "https://www.bankofcanada.ca/valet/observations/group/METHODS_OF_PAYMENT_SURVEY_VOLUME_SHARES/csv",
+      "sha256": "421114cf7465c365da3991e362a4a0c02935f2d909205f642f40a8194ae6c0ed"
+    },
+    {
+      "file": "second.csv",
+      "url": "https://www.bankofcanada.ca/valet/observations/group/METHODS_OF_PAYMENT_SURVEY_VALUE_SHARES/csv",
+      "sha256": "c109646029e450aa1d93861678805e373435197476407d651a97716136dff2fb"
+    },
+    {
+      "file": "wallet.html",
+      "url": "https://www.bankofcanada.ca/banknotes/bank-notes-research-reports/methods-of-payment-survey/",
+      "sha256": "73c8c76af8f65ceb634e59fc3d778a951331279ea4bf6af6eab21e82f7b6ecd0"
+    }
+  ],
+  "table_sha256": "b60bbeb8b5754e8889010df180e443a5c1bc4268050ceaad41a7da83b9939a73"
+}

@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "cashortap",
+  "title": "Cash or Tap",
+  "description": "Guess how many purchases use cash. Switch from 100 checkouts to $100 spent and compare what Canadians carried in their wallets.",
+  "category": "money",
+  "tags": [
+    "Bank of Canada",
+    "cash",
+    "payments",
+    "credit card",
+    "debit",
+    "contactless",
+    "wallet",
+    "ABM"
+  ],
+  "icon": "wallet",
+  "url": "/cashortap/",
+  "source": "https://github.com/jsdyer/cashortap",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "The Bank of Canada’s payment diaries cover nine survey years from 2009 to 2025 and separate point-of-sale counts from dollars."
   }
 }
